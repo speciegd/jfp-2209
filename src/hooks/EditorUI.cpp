@@ -1,7 +1,13 @@
 // Copyright 2025 GDSRWave
 #include <string>
 #include <Geode/Geode.hpp>
+// NOTE: the Theme Creator Tools editor tab needs the Editor Tab API, and the only version
+// compatible with GD 2.2091 (3.0.0-beta.x) has a completely different API than the 2.x one
+// this code was written for. The tab is compiled out by default; define JFP_EDITOR_TABS
+// (and port addTab() below to the 3.0 API) to bring it back.
+#ifdef JFP_EDITOR_TABS
 #include <alphalaneous.editortab_api/include/EditorTabAPI.hpp>
+#endif
 #include "../utils/Theming.hpp"
 
 using namespace geode::prelude;
@@ -66,6 +72,7 @@ void onThemeInfoButton() {
     infoLayer->show();
 }
 
+#ifdef JFP_EDITOR_TABS
 #include <Geode/modify/EditorUI.hpp>
 class $modify(EditorUI) {
     bool init(LevelEditorLayer* editorLayer) {
@@ -177,3 +184,4 @@ class $modify(EditorUI) {
         return true;
     }
 };
+#endif  // JFP_EDITOR_TABS
