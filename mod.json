@@ -29,10 +29,6 @@
 		"geode.node-ids": {
 			"version": ">=v1.24.1",
 			"importance": "required"
-		},
-		"alphalaneous.editortab_api": {
-			"version": ">=2.1.10",
-			"importance": "required"
 		}
 	},
 	"tags": [
